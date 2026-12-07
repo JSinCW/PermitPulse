@@ -7,7 +7,7 @@ PermitPulse is a pre-filing planning tool for San Francisco building permit proj
 - `app.py` — Streamlit application
 - `src/` — data preparation, feature engineering, model, and analysis scripts
 - `data/models/` — trained model files used by the application
-- `docs/data_catalog.md` — dataset documentation
+
 
 ## Data and BigQuery
 
