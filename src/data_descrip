@@ -1,0 +1,21 @@
+import csv
+from pathlib import Path
+
+folder = Path(r"C:\Users\Harpa\Downloads\CP\data\raw")
+
+files = [
+    ("Building Permits", "san_francisco_building_permits.csv"),
+    ("Building Permit Addenda with Routing", "sf_permit_addenda_routing.csv"),
+    ("Building Permit Application Review Metrics", "sf_review_metrics.csv"),
+    ("Building Inspections", "sf_building_inspections.csv"),
+]
+
+for title, filename in files:
+    with (folder / filename).open(
+        "r", encoding="utf-8-sig", newline=""
+    ) as file:
+        reader = csv.reader(file)
+        columns = next(reader, [])
+        rows = sum(1 for row in reader if row)
+
+    print(f"{title}: {rows:,} rows × {len(columns)} columns")
